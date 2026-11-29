@@ -7,14 +7,15 @@
     <packaging>jar</packaging>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>26</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <exec.mainClass>labortatorio.lab4lectorexcel.Lab4LectorExcel</exec.mainClass>
     </properties>
-    <dependencies>
+     <dependencies>
+        <!-- Apache POI: lectura de archivos Excel .xlsx -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
-            <version>6.0.0</version>
+            <version>5.2.5</version>
         </dependency>
     </dependencies>
-</project>
+     </project>
