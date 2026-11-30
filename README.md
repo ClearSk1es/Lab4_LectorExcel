@@ -31,6 +31,9 @@ mvn compile exec:java -Dexec.mainClass=labortatorio.lab4lectorexcel.Lab4LectorEx
 
 Al iniciar se muestra el siguiente menú:
 
+![[Screenshot 2026-11-29 221151.png]]
+
+
 ```
 1. Importar estudiantes desde Excel
 2. Mostrar estudiantes importados
@@ -96,6 +99,11 @@ Lab4LectorExcel/
 - Las tareas se organizan en GitHub Projects con las columnas Pendiente, En progreso, En revisión y Finalizado, cada una con responsable y horas estimadas.
 - Tablero del proyecto: [https://github.com/users/ClearSk1es/projects/2]
 
+![[Screenshot 2026-11-26 201004 1.png]]
+
+![[Screenshot 2026-11-29 161009.png]]
+
+![[Screenshot 2026-11-29 161042.png]]
 ## Equipo
 
 | Integrante            | Responsabilidad                                                        |
