@@ -3,37 +3,108 @@
  */
 
 package labortatorio.lab4lectorexcel;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
+
+import java.util.Scanner;
 /**
  *
  * @author marck
  */
 public class Lab4LectorExcel {
-    // PRUEBA DE FUNCIONAMIENTO DE COMPARADORES
-    public static void main(String[] args) {
-        ArrayList<Alumno> lista = new ArrayList<>();
-        lista.add(new Alumno("2023003", "Jose", "Hernandez", 20, "Ingenieria en Sistemas", 7.8, 2024));
-        lista.add(new Alumno("2023001", "Carlos", "Martinez", 21, "Ingenieria en Sistemas", 8.75, 2023));
-        lista.add(new Alumno("2023002", "Maria", "Lopez", 22, "Ingenieria Industrial", 9.25, 2022));
-        lista.add(new Alumno("2023004", "Ana", "Garcia", 23, "Administracion de Empresas", 8.9, 2021));
-        // apellido repetido a proposito para probar el desempate por nombre
-        lista.add(new Alumno("2023005", "Beatriz", "Lopez", 19, "Ingenieria Electrica", 8.9, 2025));
+    private static final String ARCHIVO_POR_DEFECTO = "Alumnos.xlsx";
 
-        probar("Carnet ascendente", lista, ComparadoresAlumno.POR_CARNET); //Forma de uso: ComparadoresAlumno.POR_CARNET
-        probar("Apellido ascendente", lista, ComparadoresAlumno.POR_APELLIDO);
-        probar("Promedio descendente", lista, ComparadoresAlumno.POR_PROMEDIO_DESC);
+    public static void main(String[] args) {
+        GestionAlumnos gestion = new GestionAlumnos();
+        Scanner teclado = new Scanner(System.in);
+        int opcion;
+
+        do {
+            mostrarMenu();
+            opcion = leerOpcion(teclado);
+
+            switch (opcion) {
+                case 1:
+                    importar(gestion, teclado);
+                    break;
+                case 2:
+                    if (hayDatos(gestion)) {
+                        gestion.mostrar();
+                    }
+                    break;
+                case 3:
+                    if (hayDatos(gestion)) {
+                        gestion.ordenar(ComparadoresAlumno.POR_CARNET);
+                        System.out.println("\nOrdenado por carnet (ascendente):");
+                        gestion.mostrar();
+                    }
+                    break;
+                case 4:
+                    if (hayDatos(gestion)) {
+                        gestion.ordenar(ComparadoresAlumno.POR_APELLIDO);
+                        System.out.println("\nOrdenado por apellido (ascendente):");
+                        gestion.mostrar();
+                    }
+                    break;
+                case 5:
+                    if (hayDatos(gestion)) {
+                        gestion.ordenar(ComparadoresAlumno.POR_PROMEDIO_DESC);
+                        System.out.println("\nOrdenado por promedio (descendente):");
+                        gestion.mostrar();
+                    }
+                    break;
+                case 6:
+                    System.out.println("Saliendo del programa...hasta luego.");
+                    break;
+                default:
+                    System.out.println("Opcion no valida.");
+            }
+        } while (opcion != 6);
+
+        teclado.close();
     }
 
-    private static void probar(String titulo, ArrayList<Alumno> original, Comparator<Alumno> comparador) {
-        ArrayList<Alumno> copia = new ArrayList<>(original);
-        Collections.sort(copia, comparador);
+    private static void mostrarMenu() {
+        System.out.println("\n===== GESTION DE ALUMNOS =====");
+        System.out.println("1. Importar estudiantes desde Excel");
+        System.out.println("2. Mostrar estudiantes importados");
+        System.out.println("3. Ordenar por carnet (ascendente)");
+        System.out.println("4. Ordenar por apellido (ascendente)");
+        System.out.println("5. Ordenar por promedio (descendente)");
+        System.out.println("6. Salir");
+        System.out.print("Seleccione una opcion: ");
+    }
 
-        System.out.println("=== " + titulo + " ===");
-        for (Alumno a : copia) {
-            System.out.println(a);
+    /** Lee la opcion como texto para que escribir letras no cierre el programa. */
+    private static int leerOpcion(Scanner teclado) {
+        if (!teclado.hasNextLine()) {
+            return 6; // fin de la entrada: salir
         }
-        System.out.println();
+        String linea = teclado.nextLine().trim();
+        try {
+            return Integer.parseInt(linea);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private static void importar(GestionAlumnos gestion, Scanner teclado) {
+        System.out.print("Ruta del archivo (Enter para usar " + ARCHIVO_POR_DEFECTO + "): ");
+        String ruta = teclado.nextLine().trim();
+        if (ruta.isEmpty()) {
+            ruta = ARCHIVO_POR_DEFECTO;
+        }
+        int total = gestion.importar(ruta);
+        if (total > 0) {
+            System.out.println("Se importaron " + total + " alumnos correctamente.");
+        } else {
+            System.out.println("No se importo ningun alumno. Revise la ruta y el contenido del archivo.");
+        }
+    }
+
+    private static boolean hayDatos(GestionAlumnos gestion) {
+        if (gestion.estaVacia()) {
+            System.out.println("Primero debe importar los estudiantes (opcion 1).");
+            return false;
+        }
+        return true;
     }
 }
