@@ -1,4 +1,4 @@
-##Lab4LectorExcel – Gestión de Alumnos (Java + Maven + Excel)
+## Lab4LectorExcel – Gestión de Alumnos (Java + Maven + Excel)
 
 Aplicación de consola desarrollada en Java con Apache Maven. Lee un archivo de Microsoft Excel (`Alumnos.xlsx`) con Apache POI, convierte cada fila en un objeto `Alumno`, los almacena en un `ArrayList` y los ordena por distintos criterios mediante `Comparator`, usando un algoritmo de ordenamiento por selección (Selection Sort) implementado manualmente.
 
@@ -94,7 +94,7 @@ Lab4LectorExcel/
 
 - Repositorio público en GitHub con ramas por integrante y pull requests hacia `develop` / `main`.
 - Las tareas se organizan en GitHub Projects con las columnas Pendiente, En progreso, En revisión y Finalizado, cada una con responsable y horas estimadas.
-- Tablero del proyecto: [ENLACE AL GITHUB PROJECT]
+- Tablero del proyecto: [https://github.com/users/ClearSk1es/projects/2]
 
 ## Equipo
 
